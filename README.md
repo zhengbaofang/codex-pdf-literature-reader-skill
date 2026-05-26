@@ -26,12 +26,22 @@ cp -R codex-pdf-literature-reader-skill/skills/pdf-literature-reader ~/.codex/sk
 
 Restart Codex after installation so the skill appears in the available skills list.
 
-## Optional Parser Setup
+## Parser Setup
 
-The skill prefers OpenDataLoader PDF when available.
+The skill first detects whether OpenDataLoader PDF is available. If it is missing, Codex should install it before reading papers, as long as the current session allows dependency setup or you approve the install.
+
+Detection:
 
 ```bash
-pip install opendataloader-pdf
+opendataloader-pdf --help
+python -m pip show opendataloader-pdf
+java -version
+```
+
+Install:
+
+```bash
+python -m pip install opendataloader-pdf
 opendataloader-pdf --help
 ```
 
@@ -55,7 +65,9 @@ More examples are in [examples/example-prompts.md](examples/example-prompts.md).
 
 ## What This Skill Enforces
 
-- Parse with OpenDataLoader PDF when available.
+- Detect OpenDataLoader PDF before parsing.
+- Install OpenDataLoader PDF when missing and installation is allowed.
+- Parse with OpenDataLoader PDF before using fallback parsers.
 - Stop and report if a parse appears stuck.
 - Read each paper twice before final synthesis.
 - Preserve formulas, algorithm flow, tables, figures, assumptions, limitations, and failure cases.

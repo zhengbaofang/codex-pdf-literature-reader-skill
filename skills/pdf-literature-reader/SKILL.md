@@ -13,14 +13,49 @@ Match the user's language for the final notes unless they request otherwise.
 
 ## Parser Policy
 
-Use OpenDataLoader PDF as the preferred parser for academic papers when available. Do not install tools without user approval.
+Use OpenDataLoader PDF as the preferred parser for academic papers. Before parsing any paper, verify that it is available. If it is missing, install it when the current task allows dependency setup or after the user approves installation. Do not silently skip to a lower-quality parser before this check.
 
-Check availability in this order:
+### 1. Detect
 
 ```powershell
 opendataloader-pdf --help
 conda run -n base opendataloader-pdf --help
+python -m pip show opendataloader-pdf
 ```
+
+If the Python package is installed but the `opendataloader-pdf` command is not on PATH, locate the Python or conda `Scripts` directory and run the executable directly, or use `conda run` for that environment.
+
+Also check Java, because OpenDataLoader PDF uses a Java CLI internally:
+
+```powershell
+java -version
+```
+
+Java 11 or newer is required. If Java is missing or too old, report that before falling back.
+
+### 2. Install If Missing
+
+Use the current Python environment unless the user specified a conda environment:
+
+```powershell
+python -m pip install opendataloader-pdf
+```
+
+Conda example:
+
+```powershell
+conda run -n base python -m pip install opendataloader-pdf
+```
+
+After installation, rerun:
+
+```powershell
+opendataloader-pdf --help
+```
+
+If installation fails because Python, pip, network, permissions, or Java are unavailable, tell the user exactly which check failed and ask whether to use a fallback parser.
+
+### 3. Parse
 
 Preferred command:
 
@@ -34,7 +69,7 @@ Conda fallback:
 conda run -n base opendataloader-pdf <input-path> -o <output-dir> -f markdown,json --reading-order xycut --table-method cluster --image-output external --threads 1
 ```
 
-If OpenDataLoader PDF is unavailable or fails, report the failure before switching to another parser. Use a second parser, OCR, or direct PDF inspection for damaged equations, tables, figures, appendices, or reading order. Use plain `pdftotext` only as a fallback, not as the primary parser for two-column, equation-heavy, table-heavy, or figure-heavy papers.
+If OpenDataLoader PDF remains unavailable or fails after the detection/install step, report the failure before switching to another parser. Use a second parser, OCR, or direct PDF inspection for damaged equations, tables, figures, appendices, or reading order. Use plain `pdftotext` only as a fallback, not as the primary parser for two-column, equation-heavy, table-heavy, or figure-heavy papers.
 
 If parsing one paper takes more than 5 minutes or appears stuck, terminate it if possible and tell the user what failed.
 
