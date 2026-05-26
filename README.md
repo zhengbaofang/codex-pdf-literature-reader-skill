@@ -1,5 +1,7 @@
 # Codex PDF Literature Reader Skill
 
+**Language:** English | [简体中文](README.zh-CN.md)
+
 A reusable Codex skill for high-accuracy academic PDF reading, paper comparison, and Markdown/Obsidian literature notes.
 
 It is designed for papers where formulas, tables, figures, algorithms, appendices, and implementation details matter. The skill makes Codex prefer OpenDataLoader PDF, perform a second verification pass, report damaged extraction regions, and keep an uncertainty log instead of hiding parsing problems.
