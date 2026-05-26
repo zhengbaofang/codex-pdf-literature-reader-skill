@@ -11,7 +11,7 @@ Clone this repository, then copy the skill folder into your Codex skills directo
 PowerShell:
 
 ```powershell
-git clone https://github.com/<owner>/codex-pdf-literature-reader-skill.git
+git clone https://github.com/zhengbaofang/codex-pdf-literature-reader-skill.git
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.codex\skills" | Out-Null
 Copy-Item -Recurse -Force ".\codex-pdf-literature-reader-skill\skills\pdf-literature-reader" "$env:USERPROFILE\.codex\skills\pdf-literature-reader"
 ```
@@ -19,7 +19,7 @@ Copy-Item -Recurse -Force ".\codex-pdf-literature-reader-skill\skills\pdf-litera
 macOS/Linux:
 
 ```bash
-git clone https://github.com/<owner>/codex-pdf-literature-reader-skill.git
+git clone https://github.com/zhengbaofang/codex-pdf-literature-reader-skill.git
 mkdir -p ~/.codex/skills
 cp -R codex-pdf-literature-reader-skill/skills/pdf-literature-reader ~/.codex/skills/
 ```
