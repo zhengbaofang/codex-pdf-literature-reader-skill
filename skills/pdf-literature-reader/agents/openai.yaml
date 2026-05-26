@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF Literature Reader"
+  short_description: "High-accuracy academic PDF reading with formula and figure checks."
+  default_prompt: "Read these academic PDFs accurately, preserve formulas/tables/algorithms, verify coverage, and produce implementation-ready literature notes."
